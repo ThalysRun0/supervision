@@ -1,2 +1,9 @@
 __pycache__
 logs
+
+# Python virtual environments
+.venv/
+venv/
+
+# OpenCode local plans / task artifacts
+.opencode/
