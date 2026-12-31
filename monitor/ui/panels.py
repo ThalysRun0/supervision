@@ -17,7 +17,7 @@ LOAD_MODE = "📂 Load past"
 # Column 1: actions + mode + refresh + report picker
 # --------------------------------------------------------------------------- #
 def render_control_column(live_events: pd.DataFrame, on_refresh) -> tuple[str, str | None]:
-    if st.button(label="💾 Persist", use_container_width=True):
+    if st.button(label="💾 Persist", width="stretch"):
         if live_events is None or live_events.empty:
             st.warning("No events to persist yet.")
         else:
@@ -26,7 +26,7 @@ def render_control_column(live_events: pd.DataFrame, on_refresh) -> tuple[str, s
 
     # on_click runs BEFORE the script rerun, so the refresh flag is visible to
     # the top-of-script refresh decision (see dashboard.py).
-    st.button("🔄 Refresh now", on_click=on_refresh, use_container_width=True)
+    st.button("🔄 Refresh now", on_click=on_refresh, width="stretch")
 
     mode = st.radio(
         label="mode",
@@ -68,7 +68,7 @@ def render_power_panel(power: pd.DataFrame) -> None:
         if fig is None:
             st.info("CPU data consumption not yet available")
         else:
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 
 
 # --------------------------------------------------------------------------- #
@@ -81,10 +81,10 @@ def render_network_panel(connections: pd.DataFrame) -> None:
         if fig is None:
             st.info("No active connexion regarding YAML parameters")
         else:
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 
     with st.expander("List", expanded=False):
-        st.dataframe(connections, use_container_width=True)
+        st.dataframe(connections, width="stretch")
 
 
 # --------------------------------------------------------------------------- #
@@ -108,12 +108,12 @@ def render_process_panel(
             )
             fig = charts.process_categories_figure(categorized)
             if fig is not None:
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
         else:
             st.info("No process data available")
 
     with st.expander("List", expanded=False):
-        st.dataframe(processes, use_container_width=True)
+        st.dataframe(processes, width="stretch")
 
 
 # --------------------------------------------------------------------------- #
@@ -125,7 +125,7 @@ def render_irq_panel(irqs: pd.DataFrame, top_n: int = 10) -> None:
         if fig is None:
             st.info("No IRQ data available")
         else:
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 
 
 # --------------------------------------------------------------------------- #
@@ -154,9 +154,9 @@ def render_events_section(events: pd.DataFrame, keywords: list[str]) -> None:
     st.subheader("📊 Event Histogram")
     fig = charts.events_histogram(filtered)
     if fig is not None:
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     st.dataframe(
         filtered.sort_values("timestamp", ascending=False),
-        use_container_width=True,
+        width="stretch",
     )
