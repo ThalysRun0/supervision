@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import socket
-from typing import Callable
+from collections.abc import Callable
 
 import pandas as pd
 import psutil

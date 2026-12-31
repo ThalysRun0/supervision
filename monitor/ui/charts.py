@@ -63,9 +63,7 @@ def irq_heatmap_figure(irqs: pd.DataFrame, top_n: int = 10) -> go.Figure | None:
         var_name="CPU",
         value_name="Irq",
     )
-    pivot = melted.pivot_table(
-        index="device", columns="CPU", values="Irq", aggfunc="sum"
-    ).T
+    pivot = melted.pivot_table(index="device", columns="CPU", values="Irq", aggfunc="sum").T
 
     fig = px.imshow(pivot, color_continuous_scale="Viridis", labels={"color": "Irq"})
     fig.update_layout(showlegend=False)

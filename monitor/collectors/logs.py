@@ -88,9 +88,7 @@ class JournalctlSource:
 
     def read(self, cfg: AppConfig, runner: CommandRunner) -> tuple[str, list[str]]:
         lines = cfg.journalctl_lines
-        return "journalctl", runner.run(
-            ["journalctl", "-k", "-n", str(lines), "--no-pager"]
-        )
+        return "journalctl", runner.run(["journalctl", "-k", "-n", str(lines), "--no-pager"])
 
 
 def build_log_sources() -> dict[str, LogSource]:

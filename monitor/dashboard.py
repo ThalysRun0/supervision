@@ -26,10 +26,7 @@ from monitor.ui.panels import (
 
 def _setup_autorefresh() -> None:
     """Arm the auto-refresh timer and translate a count change into one tick."""
-    if (
-        st.session_state[KEY_MODE] == LIVE_MODE
-        and int(st.session_state[KEY_REFRESH_MINUTES]) > 0
-    ):
+    if st.session_state[KEY_MODE] == LIVE_MODE and int(st.session_state[KEY_REFRESH_MINUTES]) > 0:
         count = st_autorefresh(
             interval=int(st.session_state[KEY_REFRESH_MINUTES]) * 60 * 1000,
             key="auto-refresh",
@@ -53,9 +50,7 @@ def _maybe_refresh(cfg) -> None:
 
     if reason is not None:
         with st.spinner("Collecting system signals…"):
-            st.session_state.snapshot = refresh_all(
-                cfg, st.session_state.services
-            )
+            st.session_state.snapshot = refresh_all(cfg, st.session_state.services)
 
 
 def _connected_pids(connections) -> set[int]:
@@ -86,9 +81,7 @@ def run_dashboard() -> None:
     col1, col2, col3, col4, col5 = st.columns([1, 1, 1, 1, 1])
 
     with col1:
-        mode, selected_report = render_control_column(
-            snapshot.events, request_refresh
-        )
+        mode, selected_report = render_control_column(snapshot.events, request_refresh)
     with col2:
         render_power_panel(snapshot.power)
     with col3:

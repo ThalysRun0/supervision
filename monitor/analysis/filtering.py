@@ -26,8 +26,6 @@ def filter_events(
 
     if keywords:
         pattern = re.compile("|".join(re.escape(k) for k in keywords), re.IGNORECASE)
-        filtered = filtered[
-            filtered["message"].str.contains(pattern, na=False, regex=True)
-        ]
+        filtered = filtered[filtered["message"].str.contains(pattern, na=False, regex=True)]
 
     return filtered

@@ -6,8 +6,15 @@ import pandas as pd
 
 EVENT_COLUMNS = ["timestamp", "source", "message"]
 CONNECTION_COLUMNS = [
-    "timestamp", "protocol", "local_ip", "local_port",
-    "remote_ip", "remote_port", "interface", "pid", "status",
+    "timestamp",
+    "protocol",
+    "local_ip",
+    "local_port",
+    "remote_ip",
+    "remote_port",
+    "interface",
+    "pid",
+    "status",
 ]
 PROCESS_COLUMNS = ["pid", "status", "name", "user", "cpu", "mem_mb", "start_time"]
 POWER_COLUMNS = ["timestamp", "watts"]

@@ -28,11 +28,14 @@ def render_control_column(live_events: pd.DataFrame, on_refresh) -> tuple[str, s
     # the top-of-script refresh decision (see dashboard.py).
     st.button("🔄 Refresh now", on_click=on_refresh, width="stretch")
 
-    mode = st.radio(
-        label="mode",
-        options=[LIVE_MODE, LOAD_MODE],
-        key=KEY_MODE,
-        label_visibility="hidden",
+    mode = (
+        st.radio(
+            label="mode",
+            options=[LIVE_MODE, LOAD_MODE],
+            key=KEY_MODE,
+            label_visibility="hidden",
+        )
+        or LIVE_MODE
     )
 
     selected_report: str | None = None
@@ -46,9 +49,7 @@ def render_control_column(live_events: pd.DataFrame, on_refresh) -> tuple[str, s
     else:
         files = csv_report.list_reports()
         if files:
-            selected_report = st.selectbox(
-                "Select existing CSV file :", files, key=KEY_REPORT_FILE
-            )
+            selected_report = st.selectbox("Select existing CSV file :", files, key=KEY_REPORT_FILE)
         else:
             st.warning("No files found in folder 'logs/'")
 
@@ -97,15 +98,11 @@ def render_process_panel(
 ) -> None:
     count = 0 if processes is None or processes.empty else len(processes)
     with st.expander(f"🧠 Active processes : {count}", expanded=True):
-        threshold = st.slider(
-            "Threshold CPU/RAM intensivity %", 0, 100, threshold_default
-        )
+        threshold = st.slider("Threshold CPU/RAM intensivity %", 0, 100, threshold_default)
         if processes is not None and not processes.empty:
             # Compute total RAM once per render, not once per process row.
             total_mem_mb = psutil.virtual_memory().total / (1024 * 1024)
-            categorized = add_categories(
-                processes, connected_pids, threshold, total_mem_mb
-            )
+            categorized = add_categories(processes, connected_pids, threshold, total_mem_mb)
             fig = charts.process_categories_figure(categorized)
             if fig is not None:
                 st.plotly_chart(fig, width="stretch")
@@ -142,9 +139,7 @@ def render_events_section(events: pd.DataFrame, keywords: list[str]) -> None:
             options=list(events["source"].unique()),
             default=list(events["source"].unique()),
         )
-        chosen_keywords = st.multiselect(
-            "Keywords", options=keywords, default=list(keywords)
-        )
+        chosen_keywords = st.multiselect("Keywords", options=keywords, default=list(keywords))
 
     # Imported here to avoid a module-level cycle risk; it is a pure function.
     from monitor.analysis.filtering import filter_events

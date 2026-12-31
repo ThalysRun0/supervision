@@ -54,9 +54,7 @@ def refresh_all(cfg: AppConfig, services: Services) -> Snapshot:
     )
     power = _safe(
         "power",
-        lambda: PowerCollector(
-            services.meter, services.power_history, services.clock
-        ).collect(),
+        lambda: PowerCollector(services.meter, services.power_history, services.clock).collect(),
         POWER_COLUMNS,
     )
 

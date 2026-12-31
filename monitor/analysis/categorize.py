@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 import math
+from collections.abc import Iterable
 from datetime import datetime, timedelta
-from typing import Any, Iterable
+from typing import Any
 
 import pandas as pd
 import psutil
+
 
 # Resolve status constants defensively (some exist only on certain kernels).
 def _statuses(*names: str) -> set[str]:
@@ -14,11 +16,17 @@ def _statuses(*names: str) -> set[str]:
 
 ZOMBIE_STATUSES = _statuses("STATUS_ZOMBIE")
 BLOCKED_STATUSES = _statuses(
-    "STATUS_STOPPED", "STATUS_DEAD", "STATUS_LOCKED",
-    "STATUS_WAITING", "STATUS_TRACING_STOP",
+    "STATUS_STOPPED",
+    "STATUS_DEAD",
+    "STATUS_LOCKED",
+    "STATUS_WAITING",
+    "STATUS_TRACING_STOP",
 )
 STANDBY_STATUSES = _statuses(
-    "STATUS_SLEEPING", "STATUS_IDLE", "STATUS_DISK_SLEEP", "STATUS_WAKING",
+    "STATUS_SLEEPING",
+    "STATUS_IDLE",
+    "STATUS_DISK_SLEEP",
+    "STATUS_WAKING",
 )
 
 OLD_PROCESS_AGE = timedelta(hours=24)
@@ -100,9 +108,7 @@ def add_categories(
         return result
 
     result["category"] = result.apply(
-        lambda row: categorize_process(
-            row, pid_set, threshold, total_mem_mb, now=now
-        ),
+        lambda row: categorize_process(row, pid_set, threshold, total_mem_mb, now=now),
         axis=1,
     )
     return result

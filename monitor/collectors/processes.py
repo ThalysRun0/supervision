@@ -12,7 +12,12 @@ from monitor.collectors.base import PROCESS_COLUMNS, empty_frame
 # this list — the ProcessSampler drives cpu_percent() itself so the first call
 # (which returns 0.0) happens on a cached instance we keep for the next refresh.
 _PROC_ATTRS = [
-    "pid", "status", "name", "username", "memory_info", "create_time",
+    "pid",
+    "status",
+    "name",
+    "username",
+    "memory_info",
+    "create_time",
 ]
 
 
