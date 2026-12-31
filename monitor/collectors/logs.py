@@ -17,6 +17,29 @@ from monitor.system.commands import CommandRunner
 SYSLOG_TS_RE = re.compile(r"(\w{3}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2})")
 SYSLOG_TS_FMT = "%b %d %H:%M:%S"
 
+# High-precision ISO-8601/RFC3339 stamp used by some rsyslog formats (observed in
+# /var/log/kern.log), anchored at line start, e.g.
+# "2026-12-29T22:00:50.597820+01:00" or "2026-12-29 22:00:50Z".
+ISO_TS_RE = re.compile(
+    r"^\s*(\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?"
+    r"(?:Z|[+-]\d{2}:?\d{2})?)"
+)
+
+
+def _parse_iso_timestamp(line: str) -> datetime | None:
+    match = ISO_TS_RE.match(line)
+    if not match:
+        return None
+    token = match.group(1)
+    try:
+        parsed = datetime.fromisoformat(token.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is not None:
+        # Normalize to naive local time so every frame shares naive timestamps.
+        parsed = parsed.astimezone().replace(tzinfo=None)
+    return parsed
+
 
 class LogSource(Protocol):
     """A named origin of kernel/system log lines."""
@@ -81,8 +104,16 @@ def build_log_sources() -> dict[str, LogSource]:
 
 
 def parse_syslog_timestamp(line: str, clock: Clock) -> datetime:
-    """Extract the syslog stamp; fall back to 'now'. Corrects a naive year
-    rollover (a December line read in January)."""
+    """Extract the event timestamp from a log line.
+
+    Supports leading ISO-8601/RFC3339 stamps (some kern.log formats) and classic
+    syslog stamps (journalctl / `dmesg -T`). Falls back to the clock's current
+    time. Corrects a naive syslog year rollover (a December line read in January).
+    """
+    iso = _parse_iso_timestamp(line)
+    if iso is not None:
+        return iso
+
     match = SYSLOG_TS_RE.search(line)
     if match:
         try:
