@@ -1,0 +1,4 @@
+May 27 12:40:39 reno-ASUSRog kernel: amdkcl: module verification failed: signature and/or required key missing
+May 27 12:41:00 reno-ASUSRog kernel: amd_pstate: driver loaded and idle
+May 27 12:42:00 reno-ASUSRog kernel: xhci_hcd 0000:00:14.0: ERROR transfer reset on endpoint
+May 27 12:43:00 reno-ASUSRog kernel: random informational message

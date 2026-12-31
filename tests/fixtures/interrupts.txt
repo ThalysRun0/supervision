@@ -1,0 +1,6 @@
+            CPU0       CPU1
+   0:         42         10  IO-APIC   2-edge      timer
+   1:          0          0  IO-APIC   1-edge      i8042
+  42:       1000        500  PCI-MSI 524288-edge      eth0
+NMI:          0          0   Non-maskable interrupts
+LOC:      12345      12000   Local timer interrupts
